@@ -41,6 +41,8 @@
  if(location.search.indexOf('app')>=0){ location.replace(DIRECT); return; }
  // 이 기기에서 처음이면 계정 선택을 거침, 다음부터는 바로
  var first=true; try{ first=!localStorage.getItem('wsChosen'); }catch(e){}
+ // 두 번째부터는 이 화면 없이 바로 검색 화면 (주소 끝에 ?home 을 붙이면 다시 이 화면)
+ if(!first && location.search.indexOf('home')<0){ location.replace(DIRECT); return; }
  go.href= first ? CHOOSER : DIRECT;
  go.addEventListener('click',function(){ try{ localStorage.setItem('wsChosen','1'); }catch(e){} });
  // 홈 화면에 추가하면 ?app 주소로 저장되게(아이콘 누르면 바로 검색)
