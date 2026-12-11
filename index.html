@@ -16,38 +16,31 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="파일내용검색">
+<script>
+// 보통 주소·아이콘(?app): 화면 없이 바로 검색으로. 주소 끝 ?home 일 때만 홈 화면 추가 안내.
+if(location.search.indexOf('home')<0){ location.replace('https://script.google.com/a/macros/wangsung.org/s/AKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ/exec'); }
+</script>
 <style>
  body{margin:0;font-family:sans-serif;background:#1f2d4d;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
- a{display:inline-block;margin-top:18px;background:#fff;color:#1f2d4d;padding:14px 26px;border-radius:12px;font-weight:bold;text-decoration:none;font-size:18px}
- img{width:90%;max-width:520px;border-radius:16px}
+ img{width:120px;border-radius:26px}
+ #h{display:none}
 </style>
 </head>
 <body>
-<div>
- <img src="og.png" alt="구글드라이브 파일 내용 검색">
- <a id="go" href="https://script.google.com/a/macros/wangsung.org/s/AKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ/exec">🔎 검색 열기</a>
- <p style="font-size:14px;opacity:.85">처음 한 번 로그인·계정 선택 화면이 나오면 <b>왕성 계정(@wangsung.org)</b>을 고르세요.</p>
- <div style="font-size:15px;line-height:1.6;margin-top:18px;opacity:.9">
-  📲 <b>홈 화면에 아이콘 추가</b> (이 화면에서)<br>
-  아이폰: 공유 버튼 □↑ → <b>홈 화면에 추가</b><br>
-  안드로이드: 크롬 ⋮ → <b>홈 화면에 추가</b>
+<div id="h">
+ <img src="icon-512.png" alt="">
+ <div style="font-size:17px;line-height:1.7;margin-top:16px">
+  📲 <b>지금 홈 화면에 추가하세요</b><br>
+  아이폰: 공유 □↑ → <b>홈 화면에 추가</b><br>
+  안드로이드: 크롬 ⋮ → <b>홈 화면에 추가</b><br>
+  <span style="font-size:14px;opacity:.8">추가한 아이콘은 누르면 바로 검색이 열립니다.</span>
  </div>
 </div>
 <script>
-(function(){
- var DIRECT='https://script.google.com/a/macros/wangsung.org/s/AKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ/exec', CHOOSER='https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fwangsung.org%2Fs%2FAKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ%2Fexec';
- var go=document.getElementById('go');
- // 아이콘으로 열었을 때(?app): 바로 검색 화면
- if(location.search.indexOf('app')>=0){ location.replace(DIRECT); return; }
- // 이 기기에서 처음이면 계정 선택을 거침, 다음부터는 바로
- var first=true; try{ first=!localStorage.getItem('wsChosen'); }catch(e){}
- // 두 번째부터는 이 화면 없이 바로 검색 화면 (주소 끝에 ?home 을 붙이면 다시 이 화면)
- if(!first && location.search.indexOf('home')<0){ location.replace(DIRECT); return; }
- go.href= first ? CHOOSER : DIRECT;
- go.addEventListener('click',function(){ try{ localStorage.setItem('wsChosen','1'); }catch(e){} });
- // 홈 화면에 추가하면 ?app 주소로 저장되게(아이콘 누르면 바로 검색)
- history.replaceState(null,'',location.pathname+'?app');
-})();
+if(location.search.indexOf('home')>=0){
+ document.getElementById('h').style.display='block';
+ history.replaceState(null,'',location.pathname+'?app'); // 아이콘이 ?app 으로 저장 → 바로 검색
+}
 </script>
 </body>
 </html>
