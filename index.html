@@ -25,9 +25,9 @@
 <body>
 <div>
  <img src="og.png" alt="구글드라이브 파일 내용 검색">
- <p>잠시 후 계정 선택 화면으로 넘어갑니다.</p>
+ <p>잠시 후 검색 화면으로 넘어갑니다.</p>
  <a id="go" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fwangsung.org%2Fs%2FAKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ%2Fexec">🔎 검색 열기</a>
- <p style="font-size:14px;opacity:.8">계정 선택 화면이 나오면 <b>왕성 계정(@wangsung.org)</b>을 고르세요.<br>목록에 없으면 "다른 계정 사용"으로 로그인합니다.</p>
+ <p style="font-size:14px;opacity:.8">처음 한 번 계정 선택 화면이 나오면 <b>왕성 계정(@wangsung.org)</b>을 고르세요.<br>목록에 없으면 "다른 계정 사용"으로 로그인합니다.</p>
 <div id="homeTip" style="display:none;font-size:15px;line-height:1.6;margin-top:14px">
  📲 <b>홈 화면에 추가하기</b><br>
  아이폰(사파리·크롬): 공유 버튼 □↑ → <b>홈 화면에 추가</b><br>
@@ -43,7 +43,12 @@
    history.replaceState(null,'',location.pathname+'?app'); // 아이콘을 누르면 바로 검색으로
    return;
  }
- setTimeout(function(){location.replace(go)}, q.indexOf('app')>=0 ? 0 : 600);
+ // 처음 한 번만 계정 선택, 다음부터는 바로 검색 화면으로
+ var direct='https://script.google.com/a/macros/wangsung.org/s/AKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ/exec';
+ var target=go;
+ try{ if(localStorage.getItem('wsChosen')){ target=direct; } else { localStorage.setItem('wsChosen','1'); } }catch(e){}
+ document.getElementById('go').href=target;
+ setTimeout(function(){location.replace(target)}, q.indexOf('app')>=0 ? 0 : 600);
 })();
 </script>
 </body>
