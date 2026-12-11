@@ -16,31 +16,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="파일내용검색">
-<script>
-// 보통 주소·아이콘(?app): 화면 없이 바로 검색으로. 주소 끝 ?home 일 때만 홈 화면 추가 안내.
-if(location.search.indexOf('home')<0){ location.replace('https://script.google.com/a/macros/wangsung.org/s/AKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ/exec'); }
-</script>
-<style>
- body{margin:0;font-family:sans-serif;background:#1f2d4d;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
- img{width:120px;border-radius:26px}
- #h{display:none}
-</style>
+<meta http-equiv="refresh" content="0;url=https://script.google.com/a/macros/wangsung.org/s/AKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ/exec">
+<script>location.replace('https://script.google.com/a/macros/wangsung.org/s/AKfycbynWKyD4_U4OAo5o14aB-J1UivXzGuXx4QdFIxdyI_mdodzE9DILkOdA9gxemaOjiXkkQ/exec');</script>
+<style>body{margin:0;background:#1f2d4d}</style>
 </head>
-<body>
-<div id="h">
- <img src="icon-512.png" alt="">
- <div style="font-size:17px;line-height:1.7;margin-top:16px">
-  📲 <b>지금 홈 화면에 추가하세요</b><br>
-  아이폰: 공유 □↑ → <b>홈 화면에 추가</b><br>
-  안드로이드: 크롬 ⋮ → <b>홈 화면에 추가</b><br>
-  <span style="font-size:14px;opacity:.8">추가한 아이콘은 누르면 바로 검색이 열립니다.</span>
- </div>
-</div>
-<script>
-if(location.search.indexOf('home')>=0){
- document.getElementById('h').style.display='block';
- history.replaceState(null,'',location.pathname+'?app'); // 아이콘이 ?app 으로 저장 → 바로 검색
-}
-</script>
-</body>
+<body></body>
 </html>
